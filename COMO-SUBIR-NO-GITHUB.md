@@ -37,7 +37,8 @@ git add .
 git commit -m "Primeira versão do site institucional"
 
 # Adicione o repositório remoto do GitHub (troque SEU-USUARIO pelo seu)
-git remote add origin https://github.com/SEU-USUARIO/chacara-e-jardim.git
+git remote add origin https://github.com/fabiotmota/chacara-e-jardim.git
+# (Se der erro de "remote origin already exists", rode primeiro: git remote remove origin)
 
 # Mude para a branch main
 git branch -M main
@@ -63,7 +64,7 @@ git push -u origin main
 
 Aguarde uns 1~2 minutos. O site vai ficar disponível em:
 
-**https://SEU-USUARIO.github.io/chacara-e-jardim**
+**https://fabiotmota.github.io/chacara-e-jardim**
 
 ---
 

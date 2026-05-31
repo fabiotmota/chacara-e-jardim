@@ -23,7 +23,7 @@ Este é o site oficial da empresa, desenvolvido para apresentar os serviços, po
 
 1. Clone o repositório:
    ```bash
-   git clone https://github.com/SEU-USUARIO/chacara-e-jardim.git
+   git clone https://github.com/fabiotmota/chacara-e-jardim.git
    cd chacara-e-jardim
    ```
 
@@ -34,7 +34,7 @@ Este é o site oficial da empresa, desenvolvido para apresentar os serviços, po
 O site está hospedado gratuitamente no **GitHub Pages**.
 
 **Link do site:**  
-[https://SEU-USUARIO.github.io/chacara-e-jardim](https://SEU-USUARIO.github.io/chacara-e-jardim)
+[https://fabiotmota.github.io/chacara-e-jardim](https://fabiotmota.github.io/chacara-e-jardim)
 
 ## Contato
 
