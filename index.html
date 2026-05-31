@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chácara e Jardim • Paisagismo e Manutenção de Jardins</title>
+  <!-- 
+    ============================================
+    CHÁCARA E JARDIM - SITE OFICIAL
+    Personalização rápida (faça aqui):
+    1. WHATSAPP_NUMBER e COMPANY_CITY nas variáveis JS abaixo
+    2. Todos os contatos (telefone, email, endereço, CNPJ, Instagram) já estão com os dados reais
+    3. Números atualizados: 250+ condomínios, 25 anos, 300+ clientes (barra de stats + seção Sobre)
+    4. Imagens e vídeos na pasta assets/
+    ============================================
+  -->
+  <meta name="description" content="Chácara e Jardim • Fortaleza-CE. Paisagismo, manutenção de jardins e diagnóstico paisagístico para condomínios. CNPJ 04.506.018/0001-10. Rua 25 de Março, 149 - Centro, Fortaleza.">
+  <meta name="keywords" content="paisagismo Fortaleza, jardinagem Fortaleza, Chácara e Jardim, manutenção de jardins, diagnóstico paisagístico, pet place, piscina, condomínios Fortaleza">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Inter:wght@300;400;500;600&amp;display=swap');
+    
+    :root {
+      --green-dark: #0F3D2E;
+      --green-mid: #2E6B4E;
+      --green-light: #6B9E78;
+      --orange: #D96E3B;
+      --cream: #F7F4ED;
+    }
+    
+    body {
+      font-family: 'Inter', system_ui, sans-serif;
+    }
+    
+    .heading-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .nav-link {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .nav-link:hover {
+      color: #D96E3B;
+    }
+
+    .section-title {
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(to right, #D96E3B, #6B9E78);
+      border-radius: 3px;
+    }
+
+    .service-card {
+      transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1), 
+                  box-shadow 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    }
+
+
+
+    .nav-active {
+      color: #D96E3B;
+      font-weight: 600;
+    }
+
+    .stat-number {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .modal {
+      animation: fadeInScale 0.2s ease forwards;
+    }
+
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .hero-bg {
+      background: linear-gradient(rgba(15, 61, 46, 0.55), rgba(15, 61, 46, 0.65));
+    }
+
+    .premium-shadow {
+      box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 
+                  0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    .gallery-item {
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                  box-shadow 0.3s ease;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .gallery-item:hover {
+      transform: scale(1.03);
+      box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+    }
+    .gallery-item img {
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.12);
+    }
+
+    .filter-btn {
+      transition: all 0.2s ease;
+    }
+    .filter-btn.active {
+      background-color: #0F3D2E;
+      color: white;
+      border-color: #0F3D2E;
+    }
+
+    .leaf-bg {
+      background-image: url('data:image/svg+xml,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cpath d=%22M30 5 Q35 20 45 25 Q35 30 30 45 Q25 30 15 25 Q25 20 30 5%22 fill=%22%236B9E78%22 fill-opacity=%22006%22/%3E%3C/svg%27');
+      background-size: 60px 60px;
+    }
+  </style>
+</head>
+<body class="bg-[#F7F4ED] text-[#1A2F26]">
+
+  <!-- NAVBAR -->
+  <nav class="bg-white/95 backdrop-blur-md border-b border-[#E5E0D5] sticky top-0 z-50">
+    <div class="max-w-screen-2xl mx-auto">
+      <div class="px-8 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-x-3">
+          <img src="assets/images/logo.png" alt="Chácara e Jardim" class="h-14 w-14 object-contain">
+          <div>
+            <div class="font-bold text-2xl tracking-tight text-[#0F3D2E]">Chácara e Jardim</div>
+            <div class="text-[10px] text-[#5C6B64] -mt-1 font-medium tracking-[1.5px]">PAISAGISMO • MANUTENÇÃO</div>
+          </div>
+        </div>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-x-9 text-sm font-medium">
+          <a href="#sobre" class="nav-link text-[#1A2F26]">Sobre</a>
+          <a href="#servicos" class="nav-link text-[#1A2F26]">Serviços</a>
+          <a href="#portfolio" class="nav-link text-[#1A2F26]">Portfólio</a>
+          <a href="#contato" class="nav-link text-[#1A2F26]">Contato</a>
+        </div>
+
+        <div class="flex items-center gap-x-3">
+          <!-- WhatsApp Button -->
+          <a href="https://wa.me/5585996164664?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20paisagismo." 
+             target="_blank"
+             class="hidden sm:flex items-center gap-x-2 bg-[#25D366] hover:bg-[#128C7E] transition-colors text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm">
+            <i class="fab fa-whatsapp text-lg"></i>
+            <span>WhatsApp</span>
+          </a>
+          
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn"
+                  class="md:hidden w-11 h-11 flex items-center justify-center text-[#0F3D2E] hover:bg-[#F0EDE5] rounded-xl transition-colors"
+                  aria-label="Abrir menu">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t bg-white px-6 py-6 text-base">
+      <div class="flex flex-col gap-y-4 font-medium">
+        <a href="#sobre" class="mobile-link py-1">Sobre nós</a>
+        <a href="#servicos" class="mobile-link py-1">Serviços</a>
+        <a href="#portfolio" class="mobile-link py-1">Portfólio</a>
+        <a href="#contato" class="mobile-link py-1">Contato</a>
+        <a href="https://wa.me/5585996164664?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20paisagismo." 
+           target="_blank"
+           class="mt-2 flex items-center justify-center gap-x-2 bg-[#25D366] text-white px-5 py-3 rounded-2xl font-semibold">
+          <i class="fab fa-whatsapp"></i>
+          <span>Conversar no WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="relative h-[100dvh] min-h-[620px] flex items-center justify-center overflow-hidden bg-[#0F3D2E]">
+    <!-- Background Video -->
+    <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover opacity-60"
+           poster="assets/images/gallery/poente-1.jpg">
+      <source src="assets/videos/entrada-superior.mp4" type="video/mp4">
+    </video>
+    
+    <div class="hero-bg absolute inset-0"></div>
+
+    <div class="relative z-10 max-w-5xl px-6 text-center text-white">
+      <div class="inline-flex items-center gap-x-2 bg-white/10 backdrop-blur px-4 py-1 rounded-full mb-6 text-sm tracking-widest font-medium border border-white/20">
+        <div class="w-2 h-2 bg-[#D96E3B] rounded-full animate-pulse"></div>
+        FORTALEZA • CE
+      </div>
+      
+      <h1 class="heading-serif text-6xl md:text-7xl lg:text-7xl leading-[0.95] tracking-[-2.5px] mb-6">
+        Transformamos<br>áreas verdes em<br><span class="text-[#D96E3B]">refúgios urbanos</span>.
+      </h1>
+      
+      <p class="max-w-lg mx-auto text-lg md:text-xl text-white/90 mb-10 tracking-tight">
+        Diagnóstico paisagístico, manutenção especializada e projetos que elevam a qualidade de vida em condomínios e residências.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#portfolio" 
+           class="group inline-flex items-center justify-center gap-x-3 bg-white text-[#0F3D2E] hover:bg-[#F7F4ED] transition-all px-9 py-4 rounded-2xl font-semibold text-lg shadow-xl shadow-black/20">
+          Ver nosso trabalho
+          <i class="fas fa-arrow-right group-hover:translate-x-1 transition"></i>
+        </a>
+        <a href="#contato" 
+           class="inline-flex items-center justify-center gap-x-3 border-2 border-white/70 hover:bg-white/10 transition-all px-8 py-4 rounded-2xl font-semibold text-lg">
+          Solicitar diagnóstico
+        </a>
+      </div>
+      
+      <div class="mt-14 flex justify-center gap-x-10 text-xs tracking-[2px] text-white/70 font-medium">
+        <div>QUINZENAL</div>
+        <div>CONDOMÍNIOS</div>
+        <div>PROJETOS</div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/70 flex flex-col items-center text-xs tracking-widest">
+      <span class="mb-1.5">ROLE PARA CONHECER</span>
+      <i class="fas fa-chevron-down animate-bounce"></i>
+    </div>
+  </header>
+
+  <!-- STATS / TRUST BAR -->
+  <div class="border-b border-[#E5E0D5] bg-white">
+    <div class="max-w-screen-2xl mx-auto px-8 py-7 grid grid-cols-2 md:grid-cols-4 gap-y-6 text-center">
+      <div>
+        <div class="text-4xl font-semibold text-[#0F3D2E] stat-number" data-target="250" data-suffix="+">0</div>
+        <div class="text-[#5C6B64] text-sm tracking-wide mt-1">CONDOMÍNIOS ATENDIDOS</div>
+      </div>
+      <div>
+        <div class="text-4xl font-semibold text-[#0F3D2E] stat-number" data-target="25">0</div>
+        <div class="text-[#5C6B64] text-sm tracking-wide mt-1">ANOS DE EXPERIÊNCIA</div>
+      </div>
+      <div>
+        <div class="text-4xl font-semibold text-[#0F3D2E] stat-number" data-target="300" data-suffix="+">0</div>
+        <div class="text-[#5C6B64] text-sm tracking-wide mt-1">CLIENTES ATENDIDOS</div>
+      </div>
+      <div>
+        <div class="text-4xl font-semibold text-[#0F3D2E] stat-number" data-target="100" data-suffix="%">0</div>
+        <div class="text-[#5C6B64] text-sm tracking-wide mt-1">COMPROMISSO COM O RESULTADO</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOBRE NÓS -->
+  <section id="sobre" class="max-w-screen-2xl mx-auto px-8 pt-20 pb-16">
+    <div class="grid md:grid-cols-12 gap-x-12 items-center">
+      <div class="md:col-span-7">
+        <div class="uppercase tracking-[3px] text-[#D96E3B] text-sm font-semibold mb-3">Quem somos</div>
+        <h2 class="heading-serif text-5xl md:text-[52px] leading-none tracking-[-1.8px] text-[#0F3D2E] mb-7">
+          Paisagismo com<br>alma e técnica.
+        </h2>
+        
+        <div class="prose prose-lg max-w-none text-[#2F4139]">
+          <p class="text-[17px] leading-relaxed">
+            A Chácara e Jardim nasceu do desejo profundo de transformar espaços verdes em verdadeiros refúgios urbanos. 
+            Não fazemos apenas manutenção — construímos ecossistemas equilibrados, vivos e sensoriais.
+          </p>
+          <p class="text-[17px] leading-relaxed mt-5">
+            Atuamos especialmente em condomínios residenciais, com foco em áreas comuns: piscinas, pet places, 
+            quadras, playgrounds, decks e jardins de grande porte. Cada projeto recebe um diagnóstico técnico 
+            detalhado e um plano de manejo personalizado.
+          </p>
+          <p class="text-[17px] leading-relaxed mt-5 font-medium text-[#0F3D2E]">
+            São mais de 25 anos de experiência, mais de 300 clientes e mais de 250 condomínios atendidos com dedicação e resultados que falam por si.
+          </p>
+        </div>
+
+        <div class="mt-9 flex items-center gap-x-4">
+          <div class="flex -space-x-2">
+            <div class="w-9 h-9 bg-[#D96E3B] rounded-full ring-2 ring-white flex items-center justify-center text-white text-xs font-bold">P</div>
+            <div class="w-9 h-9 bg-[#2E6B4E] rounded-full ring-2 ring-white flex items-center justify-center text-white text-xs font-bold">V</div>
+            <div class="w-9 h-9 bg-[#6B9E78] rounded-full ring-2 ring-white flex items-center justify-center text-white text-xs font-bold">S</div>
+          </div>
+          <div class="text-sm text-[#5C6B64]">
+            <span class="font-semibold text-[#0F3D2E]">Parc Victoria • Spring Park</span><br>
+            e outros empreendimentos de destaque
+          </div>
+        </div>
+      </div>
+
+      <!-- Right image / mission card -->
+      <div class="md:col-span-5 mt-10 md:mt-0">
+        <div class="bg-white rounded-3xl p-8 premium-shadow border border-[#EDE7DB]">
+          <div class="flex items-center gap-x-4 mb-6">
+            <div class="w-12 h-12 bg-[#0F3D2E] rounded-2xl flex items-center justify-center">
+              <i class="fas fa-leaf text-[#D96E3B] text-3xl"></i>
+            </div>
+            <div>
+              <div class="font-semibold text-lg">Nossa missão</div>
+              <div class="text-[#5C6B64] text-sm">Transformar o paisagismo</div>
+            </div>
+          </div>
+          
+          <blockquote class="text-[#2F4139] text-[15.5px] leading-relaxed border-l-4 border-[#D96E3B] pl-5">
+            "Transformar áreas verdes em verdadeiros refúgios urbanos — espaços que acolhem, elevam a autoestima e proporcionam qualidade de vida dentro do próprio lar."
+          </blockquote>
+          
+          <div class="mt-8 pt-6 border-t text-xs uppercase tracking-widest text-[#5C6B64] flex items-center gap-2">
+            <div class="h-px flex-1 bg-[#E5E0D5]"></div>
+            RELATÓRIOS TÉCNICOS • MANUTENÇÃO QUINZENAL
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos" class="bg-white py-16 border-y border-[#E5E0D5]">
+    <div class="max-w-screen-2xl mx-auto px-8">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-12">
+        <div>
+          <div class="uppercase text-[#D96E3B] tracking-[3px] text-sm font-semibold">O que fazemos</div>
+          <h2 class="heading-serif text-5xl text-[#0F3D2E] tracking-[-1.5px] mt-2">Serviços completos</h2>
+        </div>
+        <p class="mt-4 md:mt-0 max-w-sm text-[#5C6B64]">Do diagnóstico à execução e manutenção contínua com relatórios periódicos.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Service 1 -->
+        <div class="service-card group bg-[#F7F4ED] rounded-3xl p-8 border border-[#EDE7DB]">
+          <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm">
+            <i class="fas fa-clipboard-check text-[#0F3D2E] text-3xl"></i>
+          </div>
+          <h3 class="font-semibold text-2xl mb-3">Diagnóstico Paisagístico</h3>
+          <p class="text-[#5C6B64]">Relatórios técnicos completos com análise fitossanitária, drenagem, solo e recomendações de intervenção.</p>
+          <div class="mt-6 text-xs font-medium text-[#D96E3B] group-hover:underline flex items-center gap-1">Inclui relatório fotográfico detalhado →</div>
+        </div>
+
+        <div class="service-card group bg-[#F7F4ED] rounded-3xl p-8 border border-[#EDE7DB]">
+          <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm">
+            <i class="fas fa-sync-alt text-[#0F3D2E] text-3xl"></i>
+          </div>
+          <h3 class="font-semibold text-2xl mb-3">Manutenção Quinzenal</h3>
+          <p class="text-[#5C6B64]">Corte de grama, poda, adubação, controle de ervas daninhas, limpeza de canteiros e acompanhamento contínuo da saúde do jardim.</p>
+          <div class="mt-6 inline-flex text-xs bg-[#0F3D2E] text-white px-3.5 py-1 rounded-full font-medium">Mais contratado por condomínios</div>
+        </div>
+
+        <div class="service-card group bg-[#F7F4ED] rounded-3xl p-8 border border-[#EDE7DB]">
+          <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm">
+            <i class="fas fa-drafting-compass text-[#0F3D2E] text-3xl"></i>
+          </div>
+          <h3 class="font-semibold text-2xl mb-3">Projetos e Implantação</h3>
+          <p class="text-[#5C6B64]">Criação de novos jardins, reforma de áreas degradadas, escolha de espécies adequadas ao clima e replantio técnico de cercas vivas e maciços.</p>
+        </div>
+
+        <div class="service-card group bg-[#F7F4ED] rounded-3xl p-8 border border-[#EDE7DB]">
+          <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm">
+            <i class="fas fa-paw text-[#0F3D2E] text-3xl"></i>
+          </div>
+          <h3 class="font-semibold text-2xl mb-3">Pet Place &amp; Áreas Especiais</h3>
+          <p class="text-[#5C6B64]">Projetos e manutenção de espaços para pets, playgrounds infantis, quadras esportivas, decks e áreas de convivência com vegetação segura e funcional.</p>
+        </div>
+
+        <div class="service-card group bg-[#F7F4ED] rounded-3xl p-8 border border-[#EDE7DB]">
+          <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm">
+            <i class="fas fa-chart-line text-[#0F3D2E] text-3xl"></i>
+          </div>
+          <h3 class="font-semibold text-2xl mb-3">Gestão Contínua</h3>
+          <p class="text-[#5C6B64]">Relatórios quinzenais ou mensais com fotos comparativas, evolução do jardim e planejamento de ações preventivas e corretivas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section class="max-w-screen-2xl mx-auto px-8 py-20">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <div class="text-[#D96E3B] text-sm tracking-[3px] font-semibold">POR QUE NOS ESCOLHER</div>
+      <h2 class="heading-serif text-[#0F3D2E] text-5xl tracking-[-1.5px] mt-3">Mais que jardinagem.<br>Ecossistemas vivos.</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="flex gap-5">
+        <div class="mt-1"><i class="fas fa-microscope text-[#D96E3B] text-2xl"></i></div>
+        <div>
+          <div class="font-semibold mb-1.5 text-xl">Diagnóstico científico</div>
+          <p class="text-[#5C6B64]">Cada visita gera um relatório técnico com análise de solo, fitossanidade e recomendações baseadas em dados.</p>
+        </div>
+      </div>
+      <div class="flex gap-5">
+        <div class="mt-1"><i class="fas fa-users text-[#D96E3B] text-2xl"></i></div>
+        <div>
+          <div class="font-semibold mb-1.5 text-xl">Foco em condomínios</div>
+          <p class="text-[#5C6B64]">Entendemos as dinâmicas de áreas comuns, moradores, pets, crianças e a necessidade de espaços que geram pertencimento.</p>
+        </div>
+      </div>
+      <div class="flex gap-5">
+        <div class="mt-1"><i class="fas fa-heart text-[#D96E3B] text-2xl"></i></div>
+        <div>
+          <div class="font-semibold mb-1.5 text-xl">Paixão pelo resultado</div>
+          <p class="text-[#5C6B64]">Não entregamos só serviço. Entregamos jardins que as pessoas amam, que melhoram a qualidade de vida e valorizam o imóvel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFÓLIO -->
+  <section id="portfolio" class="bg-[#0F3D2E] py-16 text-white">
+    <div class="max-w-screen-2xl mx-auto px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+        <div>
+          <div class="uppercase tracking-[3px] text-[#D96E3B] text-sm font-semibold">Trabalho real</div>
+          <h2 class="heading-serif text-5xl tracking-[-1.5px] mt-1">Portfólio</h2>
+        </div>
+        <div class="mt-3 md:mt-0 max-w-sm">
+          <p class="text-white/70">Alguns dos projetos que temos orgulho de cuidar.</p>
+          <p class="text-xs text-[#D96E3B] mt-1.5">* Imagens de referência / Em fase de atualização dos registros fotográficos</p>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="flex flex-wrap gap-2 mb-8" id="filters">
+        <button data-filter="all" class="filter-btn active px-5 py-2 text-sm border border-white/30 hover:bg-white/10 rounded-full font-medium">Todos</button>
+        <button data-filter="piscina" class="filter-btn px-5 py-2 text-sm border border-white/30 hover:bg-white/10 rounded-full font-medium">Piscinas</button>
+        <button data-filter="pet" class="filter-btn px-5 py-2 text-sm border border-white/30 hover:bg-white/10 rounded-full font-medium">Pet Place</button>
+        <button data-filter="jardim" class="filter-btn px-5 py-2 text-sm border border-white/30 hover:bg-white/10 rounded-full font-medium">Jardins</button>
+        <button data-filter="quadras" class="filter-btn px-5 py-2 text-sm border border-white/30 hover:bg-white/10 rounded-full font-medium">Quadras</button>
+        <button data-filter="outros" class="filter-btn px-5 py-2 text-sm border border-white/30 hover:bg-white/10 rounded-full font-medium">Outros</button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4" id="gallery-grid">
+        <!-- Populated by JS -->
+      </div>
+      
+      <div class="text-center mt-10">
+        <a href="#contato" class="inline-flex items-center text-[#D96E3B] hover:text-[#E88B5E] transition-colors font-medium">
+          Quer ver mais projetos ou agendar uma visita? 
+          <span class="ml-2">Fale conosco →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO HIGHLIGHT -->
+  <section id="video" class="max-w-screen-2xl mx-auto px-8 py-16">
+    <div class="grid md:grid-cols-2 gap-x-12 gap-y-10 items-center">
+      <div>
+        <div class="text-[#D96E3B] text-sm tracking-[2.5px] font-medium mb-3">CONHEÇA NOSSO TRABALHO</div>
+        <h3 class="heading-serif text-[#0F3D2E] text-4xl tracking-[-1.2px]">Entradas que já<br>recebem elogios.</h3>
+        <p class="mt-4 text-[#5C6B64]">Vídeo de uma das entradas principais que mantemos com capricho quinzenal.</p>
+        
+        <div class="mt-7 text-sm">
+          <div class="flex items-center gap-x-3 text-[#0F3D2E]">
+            <div class="h-px w-8 bg-[#D96E3B]"></div>
+            <span class="font-medium">Parc Victoria — Entrada Superior</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="rounded-3xl overflow-hidden border border-[#E5E0D5] shadow-xl">
+        <video controls playsinline class="w-full aspect-video bg-black" poster="assets/images/gallery/poente-1.jpg">
+          <source src="assets/videos/entrada-superior.mp4" type="video/mp4">
+          Seu navegador não suporta vídeo.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato" class="bg-white border-t border-[#E5E0D5]">
+    <div class="max-w-screen-2xl mx-auto px-8 py-20">
+      <div class="grid lg:grid-cols-12 gap-x-16">
+        
+        <!-- Form -->
+        <div class="lg:col-span-7">
+          <div class="mb-9">
+            <div class="uppercase text-xs tracking-[3px] text-[#D96E3B] font-semibold">Vamos conversar</div>
+            <h2 class="heading-serif text-5xl text-[#0F3D2E] tracking-[-1.8px] mt-2">Solicite um diagnóstico<br>ou orçamento.</h2>
+          </div>
+
+          <form id="contact-form" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-sm font-medium mb-1.5 text-[#3D4F47]">Nome completo</label>
+                <input type="text" id="nome" required class="w-full px-5 py-3.5 rounded-2xl border border-[#D9D3C7] focus:outline-none focus:border-[#0F3D2E] bg-[#F9F6EF]">
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-1.5 text-[#3D4F47]">Telefone / WhatsApp</label>
+                <input type="tel" id="telefone" required placeholder="(85) 99616-4664" class="w-full px-5 py-3.5 rounded-2xl border border-[#D9D3C7] focus:outline-none focus:border-[#0F3D2E] bg-[#F9F6EF]">
+              </div>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-sm font-medium mb-1.5 text-[#3D4F47]">Condomínio / Local</label>
+                <input type="text" id="local" class="w-full px-5 py-3.5 rounded-2xl border border-[#D9D3C7] focus:outline-none focus:border-[#0F3D2E] bg-[#F9F6EF]">
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-1.5 text-[#3D4F47]">Tipo de serviço</label>
+                <select id="servico" class="w-full px-5 py-3.5 rounded-2xl border border-[#D9D3C7] focus:outline-none focus:border-[#0F3D2E] bg-[#F9F6EF]">
+                  <option value="">Selecione...</option>
+                  <option value="Diagnóstico paisagístico">Diagnóstico paisagístico</option>
+                  <option value="Manutenção quinzenal">Manutenção quinzenal</option>
+                  <option value="Projeto e implantação">Projeto e implantação</option>
+                  <option value="Pet Place / Áreas especiais">Pet Place / Áreas especiais</option>
+                  <option value="Outro">Outro</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium mb-1.5 text-[#3D4F47]">Mensagem / Detalhes</label>
+              <textarea id="mensagem" rows="4" placeholder="Conte um pouco sobre o espaço ou o que você precisa..." class="w-full px-5 py-3.5 rounded-3xl border border-[#D9D3C7] focus:outline-none focus:border-[#0F3D2E] bg-[#F9F6EF] resize-y"></textarea>
+            </div>
+
+            <button type="submit"
+                    class="mt-2 w-full sm:w-auto flex items-center justify-center gap-x-3 bg-[#0F3D2E] hover:bg-[#1A2F26] active:bg-black transition-colors text-white font-semibold text-lg px-12 py-4 rounded-2xl">
+              <i class="fab fa-whatsapp"></i>
+              <span>Enviar e falar no WhatsApp</span>
+            </button>
+            <p class="text-xs text-[#5C6B64]">Ao enviar, você será redirecionado para o WhatsApp com sua mensagem já preenchida.</p>
+          </form>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="lg:col-span-5 mt-14 lg:mt-4">
+          <div class="bg-[#F7F4ED] rounded-3xl p-9 h-full border border-[#E5E0D5]">
+            <div class="font-semibold text-xl">Chácara e Jardim</div>
+            <div class="text-xs text-[#5C6B64] mb-4">Chacara & Jardim Serviço de Jardinagem Ltda • CNPJ 04.506.018/0001-10</div>
+            
+            <div class="space-y-6 text-sm">
+              <div class="flex gap-4">
+                <i class="fas fa-map-marker-alt text-[#D96E3B] mt-1 text-xl w-5"></i>
+                <div>
+                  <div class="font-medium">Rua 25 de Março, 149 - Centro</div>
+                  <div class="text-[#5C6B64]">Fortaleza - CE, 60.060-120</div>
+                  <div class="text-xs text-[#5C6B64] mt-3">Atendemos Fortaleza e região metropolitana</div>
+                </div>
+              </div>
+              
+              <div class="flex gap-4">
+                <i class="fas fa-phone-alt text-[#D96E3B] mt-1 text-xl w-5"></i>
+                <div>
+                  <a href="https://wa.me/5585996164664" target="_blank" class="font-medium hover:text-[#D96E3B] transition-colors" id="whatsapp-link">(85) 99616-4664</a>
+                  <div class="text-[#5C6B64]">WhatsApp e ligações</div>
+                </div>
+              </div>
+              
+              <div class="flex gap-4">
+                <i class="fas fa-envelope text-[#D96E3B] mt-1 text-xl w-5"></i>
+                <div>
+                  <a href="mailto:chacaraejardim26@gmail.com" class="font-medium hover:text-[#D96E3B] transition-colors">chacaraejardim26@gmail.com</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-9 pt-8 border-t border-[#D9D3C7]">
+              <div class="uppercase text-xs tracking-widest text-[#5C6B64] mb-3">Redes sociais</div>
+              <div class="flex gap-x-4">
+                <a href="https://instagram.com/chacaraejardim" target="_blank" class="text-[#0F3D2E] hover:text-[#D96E3B] transition-colors"><i class="fab fa-instagram text-2xl"></i></a>
+                <a href="#" class="text-[#0F3D2E] hover:text-[#D96E3B] transition-colors"><i class="fab fa-facebook text-2xl"></i></a>
+                <a href="https://wa.me/5585996164664" target="_blank" class="text-[#0F3D2E] hover:text-[#D96E3B] transition-colors"><i class="fab fa-whatsapp text-2xl"></i></a>
+              </div>
+              <div class="mt-2 text-xs text-[#5C6B64]" id="instagram-handle">@chacaraejardim</div>
+              <div class="mt-1 text-[10px] text-[#5C6B64]">CNPJ 04.506.018/0001-10</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#0F3D2E] text-white/80">
+    <div class="max-w-screen-2xl mx-auto px-8 py-12 text-sm flex flex-col md:flex-row gap-y-4 justify-between items-center">
+      <div class="flex items-center gap-x-3">
+        <img src="assets/images/logo.png" alt="Logo" class="h-8 w-8 opacity-75">
+        <span class="text-white/90">© <span id="year"></span> Chácara e Jardim — Todos os direitos reservados.</span>
+      </div>
+      <div class="text-xs text-center md:text-right">
+        Chacara & Jardim Serviço de Jardinagem Ltda<br>
+        CNPJ 04.506.018/0001-10 • Fortaleza - CE
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" class="hidden fixed inset-0 bg-black/95 z-[100] flex items-center justify-center p-4 md:p-8">
+    <div class="max-w-6xl w-full relative">
+      <!-- Close -->
+      <button id="lightbox-close" 
+              class="absolute -top-4 -right-4 md:top-2 md:right-2 text-white/70 hover:text-white w-12 h-12 flex items-center justify-center text-3xl z-10">&times;</button>
+      
+      <img id="lightbox-image" class="max-h-[82vh] w-full object-contain rounded-2xl shadow-2xl" alt="">
+      
+      <div class="flex items-center justify-between mt-5 text-white px-2">
+        <button id="lightbox-prev" class="flex items-center gap-x-2 text-sm font-medium hover:text-[#D96E3B] transition-colors">
+          <i class="fas fa-arrow-left"></i> <span class="hidden sm:inline">ANTERIOR</span>
+        </button>
+        
+        <div id="lightbox-counter" class="text-xs tracking-widest text-white/60"></div>
+        
+        <button id="lightbox-next" class="flex items-center gap-x-2 text-sm font-medium hover:text-[#D96E3B] transition-colors">
+          <span class="hidden sm:inline">PRÓXIMA</span> <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+
+  <script>
+    // ============================================
+    // PERSONALIZAÇÃO FÁCIL - EDITE AQUI
+    // ============================================
+    const WHATSAPP_NUMBER = '5585996164664'; // Formato internacional: 55 + DDD + número
+    const COMPANY_CITY = 'Fortaleza - CE';
+    const INSTAGRAM = '@chacaraejardim';
+
+    // Tailwind script
+    function initTailwind() {
+      document.documentElement.style.setProperty('--accent', '#D96E3B');
+    }
+
+    // Mobile menu
+    function initMobileMenu() {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      
+      btn.addEventListener('click', () => {
+        menu.classList.toggle('hidden');
+        const icon = btn.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+      });
+      
+      // Close on link click
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+          menu.classList.add('hidden');
+          const icon = btn.querySelector('i');
+          icon.classList.add('fa-bars');
+          icon.classList.remove('fa-times');
+        });
+      });
+    }
+
+    // Smooth scroll for anchor links
+    function initSmoothScroll() {
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            e.preventDefault();
+            const offset = 80;
+            const top = target.getBoundingClientRect().top + window.scrollY - offset;
+            window.scrollTo({ top, behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
+
+
+    // Contact form → WhatsApp
+    function initContactForm() {
+      const form = document.getElementById('contact-form');
+      
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const nome = document.getElementById('nome').value.trim();
+        const telefone = document.getElementById('telefone').value.trim();
+        const local = document.getElementById('local').value.trim() || 'Não informado';
+        const servico = document.getElementById('servico').value || 'Informações gerais';
+        const mensagem = document.getElementById('mensagem').value.trim() || 'Gostaria de mais informações.';
+        
+        const texto = `Olá! Meu nome é *${nome}*.\n\n` +
+                      `Telefone: ${telefone}\n` +
+                      `Local: ${local}\n` +
+                      `Interesse: ${servico}\n\n` +
+                      `Mensagem: ${mensagem}\n\n` +
+                      `Gostaria de agendar uma conversa ou visita técnica.`;
+        
+        const url = `https://wa.me/5585996164664?text=${encodeURIComponent(texto)}`;
+        window.open(url, '_blank');
+        
+        // Optional: reset form after opening WhatsApp
+        setTimeout(() => {
+          form.reset();
+        }, 1200);
+      });
+    }
+
+    // Year in footer
+    function initFooterYear() {
+      document.getElementById('year').textContent = new Date().getFullYear();
+    }
+
+    // Gallery data (real images from the project)
+    const galleryItems = [
+      { src: 'assets/images/gallery/piscina-1.jpg', category: 'piscina', title: 'Área de piscina — Parc Victoria' },
+      { src: 'assets/images/gallery/pet-1.jpg', category: 'pet', title: 'Pet Place' },
+      { src: 'assets/images/gallery/pet-2.jpg', category: 'pet', title: 'Pet Place — detalhe' },
+      { src: 'assets/images/gallery/quadras-1.jpg', category: 'quadras', title: 'Quadras esportivas' },
+      { src: 'assets/images/gallery/quadras-2.jpg', category: 'quadras', title: 'Ambiente das quadras' },
+      { src: 'assets/images/gallery/infantil-1.jpg', category: 'outros', title: 'Parque infantil' },
+      { src: 'assets/images/gallery/poente-1.jpg', category: 'jardim', title: 'Jardim Poente — Torre Alegria' },
+      { src: 'assets/images/gallery/poente-2.jpg', category: 'jardim', title: 'Poente — Torre Felicidade' },
+      { src: 'assets/images/gallery/poente-3.jpg', category: 'jardim', title: 'Jardim Poente' },
+      { src: 'assets/images/gallery/dek-1.jpg', category: 'outros', title: 'Lateral Deck' },
+      { src: 'assets/images/gallery/dek-2.jpg', category: 'outros', title: 'Área de deck' },
+      { src: 'assets/images/gallery/jardim-1.jpg', category: 'jardim', title: 'Jardim lateral da garagem' },
+      { src: 'assets/images/gallery/jardim-2.jpg', category: 'jardim', title: 'Cerca viva e gramado' },
+      { src: 'assets/images/gallery/jardim-3.jpg', category: 'jardim', title: 'Jardim linear' },
+      { src: 'assets/images/gallery/skate-1.jpg', category: 'outros', title: 'Área de skate' }
+    ];
+
+    let currentFilter = 'all';
+    let filteredItems = [...galleryItems];
+    let currentLightboxIndex = 0;
+
+    // Render gallery
+    function renderGallery(filter = 'all') {
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = '';
+      
+      filteredItems = filter === 'all' 
+        ? [...galleryItems] 
+        : galleryItems.filter(item => item.category === filter);
+      
+      filteredItems.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = `gallery-item aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 shadow-lg relative group`;
+        div.innerHTML = `
+          <img src="${item.src}" alt="${item.title}" class="w-full h-full object-cover">
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+            <div class="text-white text-sm font-medium tracking-tight">${item.title}</div>
+          </div>
+        `;
+        
+        div.addEventListener('click', () => openLightbox(index));
+        grid.appendChild(div);
+      });
+    }
+
+    // Filter buttons
+    function initFilters() {
+      const filterContainer = document.getElementById('filters');
+      
+      filterContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-filter]');
+        if (!btn) return;
+        
+        // Update active state
+        filterContainer.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        currentFilter = btn.dataset.filter;
+        renderGallery(currentFilter);
+      });
+      
+      // Initial render
+      renderGallery();
+    }
+
+    // Lightbox
+    let lightboxItems = [];
+    
+    function openLightbox(index) {
+      const modal = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-image');
+      const counter = document.getElementById('lightbox-counter');
+      
+      lightboxItems = filteredItems;
+      currentLightboxIndex = index;
+      
+      img.src = lightboxItems[currentLightboxIndex].src;
+      counter.textContent = `${currentLightboxIndex + 1} / ${lightboxItems.length}`;
+      
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox');
+      modal.classList.remove('flex');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    
+    function changeLightbox(delta) {
+      currentLightboxIndex = (currentLightboxIndex + delta + lightboxItems.length) % lightboxItems.length;
+      
+      const img = document.getElementById('lightbox-image');
+      const counter = document.getElementById('lightbox-counter');
+      
+      img.src = lightboxItems[currentLightboxIndex].src;
+      counter.textContent = `${currentLightboxIndex + 1} / ${lightboxItems.length}`;
+    }
+    
+    function initLightbox() {
+      const modal = document.getElementById('lightbox');
+      const closeBtn = document.getElementById('lightbox-close');
+      const prevBtn = document.getElementById('lightbox-prev');
+      const nextBtn = document.getElementById('lightbox-next');
+      
+      closeBtn.addEventListener('click', closeLightbox);
+      
+      // Close on backdrop click
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeLightbox();
+      });
+      
+      prevBtn.addEventListener('click', () => changeLightbox(-1));
+      nextBtn.addEventListener('click', () => changeLightbox(1));
+      
+      // Keyboard support
+      document.addEventListener('keydown', (e) => {
+        if (modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') changeLightbox(-1);
+        if (e.key === 'ArrowRight') changeLightbox(1);
+      });
+    }
+
+    // Stats counter animation
+    function animateStats() {
+      const stats = document.querySelectorAll('.stat-number');
+      
+      stats.forEach(stat => {
+        const target = parseInt(stat.dataset.target);
+        const suffix = stat.dataset.suffix || '';
+        if (!target) return;
+
+        let current = 0;
+        const duration = 1600;
+        const steps = 50;
+        const increment = Math.ceil(target / steps);
+
+        const interval = setInterval(() => {
+          current += increment;
+          
+          if (current >= target) {
+            stat.textContent = target + suffix;
+            clearInterval(interval);
+          } else {
+            stat.textContent = current + suffix;
+          }
+        }, duration / steps);
+      });
+    }
+
+    // Main initialization
+    function init() {
+      initTailwind();
+      initMobileMenu();
+      initSmoothScroll();
+      initFilters();
+      initLightbox();
+      initContactForm();
+      initFooterYear();
+      
+      // Inject dynamic WhatsApp number
+      const waLink = document.getElementById('whatsapp-link');
+      if (waLink) waLink.href = `https://wa.me/5585996164664`;
+      
+      // Inject Instagram handle
+      const ig = document.getElementById('instagram-handle');
+      if (ig) ig.textContent = INSTAGRAM;
+      
+      // Trigger stat animation when visible
+      const statsSection = document.querySelector('.border-b.bg-white');
+      if (statsSection) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              animateStats();
+              observer.disconnect();
+            }
+          });
+        }, { threshold: 0.5 });
+        observer.observe(statsSection);
+      }
+      
+      // Keyboard hint for gallery
+      console.log('%c[Chácara e Jardim] Site inicializado com sucesso. Pronto para personalização.', 'color:#6B9E78');
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
